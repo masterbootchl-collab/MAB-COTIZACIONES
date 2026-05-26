@@ -1,0 +1,29 @@
+# Cloudflare Pages headers
+# Service Worker debe servirse con scope raíz y sin caché agresivo
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Service-Worker-Allowed: /
+
+# Manifest PWA
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+
+# Archivos JSX (Babel los compila en el navegador)
+/src/*
+  Content-Type: text/babel; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
+
+# HTML: siempre revalidar para que los cambios lleguen al instante
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Estáticos
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# Seguridad básica
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
